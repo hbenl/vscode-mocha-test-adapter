@@ -40,7 +40,8 @@
     "zero-to-build": "npm install && npm run clean && npm run reinstall && npm run build",
     "zero-to-test": "npm run zero-to-build && npm run build-tests && npm run test",
     "zero-to-package": "npm run zero-to-test && npm run package",
-    "zero-to-hero": "npm run zero-to-test && npm run publish"
+    "zero-to-hero": "npm run zero-to-test && npm run publish",
+    "vscode:prepublish": "npm run rebuild"
   },
   "extensionDependencies": [
     "hbenl.vscode-test-explorer"
@@ -77,7 +78,7 @@
     "@types/stack-trace": "^0.0.33",
     "@types/vscode": "~1.56.0",
     "@types/yargs": "^16.0.9",
-    "@vscode/vsce": "^3.3.2",
+    "@vscode/vsce": "^4.1.1",
     "esm": "^3.2.25",
     "mocha-prepare": "^0.1.0",
     "rimraf": "^6.0.1",
