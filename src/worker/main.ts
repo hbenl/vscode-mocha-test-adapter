@@ -77,7 +77,10 @@ async function execute(args: WorkerArgs, sendMessage: (message: any) => Promise<
 
 		const mochaPath = args.mochaPath ? args.mochaPath : path.dirname(require.resolve('mocha'));
 		if (args.logEnabled) sendMessage(`Using the mocha package at ${mochaPath}`);
-		const Mocha: typeof import('mocha') = require(mochaPath);
+		let Mocha: typeof import('mocha') = require(mochaPath);
+		if ((Mocha as any).__esModule) {
+			Mocha = (Mocha as any).default;
+		}
 
 		let requireOrImport: ((file: string) => Promise<any>) | undefined;
 		if (args.esmLoader) {
