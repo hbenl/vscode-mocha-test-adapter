@@ -148,7 +148,9 @@ async function execute(args: WorkerArgs, sendMessage: (message: any) => Promise<
 
 		for (const req of requires) {
 			if (req.mochaHooks) {
-				mocha.rootHooks(req.mochaHooks);
+				// like Mocha itself, accept a (possibly async) function that returns the hooks
+				const hooks = typeof req.mochaHooks === 'function' ? await req.mochaHooks() : req.mochaHooks;
+				mocha.rootHooks(hooks);
 			}
 			if (req.mochaGlobalSetup) {
 				mocha.globalSetup(req.mochaGlobalSetup);

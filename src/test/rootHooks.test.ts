@@ -16,4 +16,18 @@ describe("Root hooks", function () {
 			{ id: 'Test #1', result: 'passed' },
 		]);
 	});
+
+	it("should be supported when mochaHooks is a function", async function() {
+
+		const workspaceFolderName = 'javascript/rootHooksFunction';
+		const adapter = await createTestMochaAdapter(workspaceFolderName);
+
+		await adapter.load();
+		const rootSuite = adapter.getLoadedTests();
+		await adapter.run([ rootSuite!.id ]);
+
+		assert.deepStrictEqual(adapter.getTestsThatWereRun(), [
+			{ id: 'Test #1', result: 'passed' },
+		]);
+	});
 });
